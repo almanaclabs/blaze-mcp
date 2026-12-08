@@ -1,0 +1,1 @@
+2026-12-08 | registration | shipped: registries.md (30), approvals queue (19 + 3 decisions), skill.md, 89 setup page drafts, 2 awesome-list fork branches, registry 1.0.1 server.json | metric: 3 live DFY listings (registry, Glama, Claude dir apparent), 2 legacy-only (mcp.so, MCP Market) | blocked: blaze-marketing repo not attachable; Claude/ChatGPT on Martin; dfy icon 404

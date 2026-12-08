@@ -1,0 +1,235 @@
+# Data for the per-agent (/mcp/<agent>) and agent x platform (/mcp/<agent>/<platform>) setup pages.
+# generate.py turns this into pages/. Edit here, then run: python3 generate.py
+#
+# verified: true  = steps checked against the client's own docs/UI by a human. false = draft; check before publishing.
+# Every agent uses the same server: https://dfy.blaze.ai/mcp (OAuth, no API key).
+
+server:
+  url: https://dfy.blaze.ai/mcp
+  registry_name: ai.blaze.dfy/blaze
+  signup: https://dfy.blaze.ai/signup
+  name: Blaze
+
+agents:
+  - slug: claude
+    name: Claude
+    vendor: Anthropic
+    kind: chat app (claude.ai, desktop and mobile)
+    verified: false
+    directory_note: "Blaze is being submitted to Claude's connector directory. Once it is listed, search for Blaze under Connectors and click Connect instead of the steps below."
+    steps:
+      - "Open Claude and go to **Settings > Connectors**."
+      - "Click **Add custom connector**."
+      - "Name it `Blaze` and paste `https://dfy.blaze.ai/mcp` as the URL. Leave the OAuth fields empty."
+      - "Click **Add**, then **Connect**. Sign in to Blaze in the window that opens and approve access."
+      - "In a new chat, open the tools menu and make sure Blaze is switched on."
+    notes:
+      - "On Team and Enterprise plans an owner may have to add the connector for the organization first."
+    try_prompt: "Using Blaze, write a post about this week's special and schedule it to Instagram for tomorrow at 9am."
+
+  - slug: claude-code
+    name: Claude Code
+    vendor: Anthropic
+    kind: coding agent (terminal, IDE, web)
+    verified: false
+    steps:
+      - "Run `claude mcp add --transport http blaze https://dfy.blaze.ai/mcp`."
+      - "Start Claude Code, type `/mcp`, choose **blaze** and **Authenticate**. Sign in to Blaze in the browser and approve."
+    config:
+      file: ".mcp.json (project) or ~/.claude.json (user)"
+      lang: json
+      body: |
+        {
+          "mcpServers": {
+            "blaze": { "type": "http", "url": "https://dfy.blaze.ai/mcp" }
+          }
+        }
+    try_prompt: "Read our Blaze brand kit and draft three LinkedIn posts announcing the release in this repo's CHANGELOG."
+
+  - slug: chatgpt
+    name: ChatGPT
+    vendor: OpenAI
+    kind: chat app
+    verified: false
+    directory_note: "Blaze is being submitted to ChatGPT's app directory. Once it is listed, search for Blaze in **Apps** and click Connect instead of the steps below."
+    steps:
+      - "Go to **Settings > Apps & Connectors > Advanced settings** and turn on **Developer mode**."
+      - "Back in **Apps & Connectors**, click **Create**."
+      - "Name it `Blaze`, paste `https://dfy.blaze.ai/mcp` as the MCP server URL and choose **OAuth** for authentication."
+      - "Click **Create**, sign in to Blaze in the window that opens and approve access."
+      - "In a chat, click **+**, choose **Developer mode** and pick Blaze."
+    notes:
+      - "Developer mode is available on Plus, Pro, Business, Enterprise and Edu plans. On Business and Enterprise an admin may have to allow it."
+    try_prompt: "Use Blaze to look at how our posts did last week and suggest what to post next."
+
+  - slug: cursor
+    name: Cursor
+    vendor: Anysphere
+    kind: code editor
+    verified: false
+    install_link: "https://cursor.com/en/install-mcp?name=blaze&config=eyJ1cmwiOiJodHRwczovL2RmeS5ibGF6ZS5haS9tY3AifQ=="
+    steps:
+      - "Click **Add to Cursor** above, or open **Cursor Settings > MCP & Integrations > New MCP server** and paste the config below."
+      - "Cursor shows Blaze as **Needs login**. Click it, sign in to Blaze in the browser and approve."
+    config:
+      file: "~/.cursor/mcp.json"
+      lang: json
+      body: |
+        {
+          "mcpServers": {
+            "blaze": { "url": "https://dfy.blaze.ai/mcp" }
+          }
+        }
+    try_prompt: "Write a launch post for the feature in this branch and save it as a Blaze draft for LinkedIn and X."
+
+  - slug: codex
+    name: Codex
+    vendor: OpenAI
+    kind: coding agent (CLI, IDE extension, app)
+    verified: false
+    steps:
+      - "Run `codex mcp add blaze --url https://dfy.blaze.ai/mcp`."
+      - "Run `codex mcp login blaze`, sign in to Blaze in the browser and approve."
+      - "Start Codex; `/mcp` lists Blaze and its tools."
+    config:
+      file: "~/.codex/config.toml"
+      lang: toml
+      body: |
+        [mcp_servers.blaze]
+        url = "https://dfy.blaze.ai/mcp"
+    notes:
+      - "The Codex IDE extension and app read the same config.toml."
+    try_prompt: "Use Blaze to draft an X thread about what changed in this repo this week."
+
+  - slug: gemini
+    name: Gemini CLI
+    vendor: Google
+    kind: coding agent (terminal)
+    verified: false
+    steps:
+      - "Run `gemini mcp add --transport http blaze https://dfy.blaze.ai/mcp`."
+      - "Start Gemini CLI and run `/mcp auth blaze`. Sign in to Blaze in the browser and approve."
+    config:
+      file: "~/.gemini/settings.json"
+      lang: json
+      body: |
+        {
+          "mcpServers": {
+            "blaze": { "httpUrl": "https://dfy.blaze.ai/mcp" }
+          }
+        }
+    notes:
+      - "In the Gemini app (gemini.google.com), custom connectors are only offered on personal Google accounts, not Google Workspace accounts."
+    try_prompt: "Use Blaze to plan next week's posts for our Google Business Profile and Instagram."
+
+  - slug: vscode
+    name: VS Code (GitHub Copilot)
+    vendor: Microsoft
+    kind: code editor
+    verified: false
+    install_link: "https://insiders.vscode.dev/redirect/mcp/install?name=blaze&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fdfy.blaze.ai%2Fmcp%22%7D"
+    steps:
+      - "Click **Install in VS Code** above, or run **MCP: Add Server** from the Command Palette, choose **HTTP** and paste `https://dfy.blaze.ai/mcp`."
+      - "When VS Code asks, allow it to sign in and approve access in Blaze."
+      - "Open Copilot Chat in **Agent** mode; Blaze's tools appear in the tools picker."
+    config:
+      file: ".vscode/mcp.json"
+      lang: json
+      body: |
+        {
+          "servers": {
+            "blaze": { "type": "http", "url": "https://dfy.blaze.ai/mcp" }
+          }
+        }
+    try_prompt: "Using Blaze, draft a LinkedIn post about the bug fix in this pull request."
+
+  - slug: windsurf
+    name: Windsurf
+    vendor: Cognition
+    kind: code editor
+    verified: false
+    steps:
+      - "Open **Windsurf Settings > Cascade > MCP Servers** and click **View raw config** (or **Add custom server**)."
+      - "Add the config below and save. Windsurf opens a browser for you to sign in to Blaze and approve."
+    config:
+      file: "~/.codeium/windsurf/mcp_config.json"
+      lang: json
+      body: |
+        {
+          "mcpServers": {
+            "blaze": { "serverUrl": "https://dfy.blaze.ai/mcp" }
+          }
+        }
+    try_prompt: "Use Blaze to schedule a Threads post about our new pricing for Monday at 10am."
+
+  - slug: cline
+    name: Cline
+    vendor: Cline
+    kind: coding agent (VS Code extension)
+    verified: false
+    steps:
+      - "Open Cline, click the **MCP Servers** icon and choose **Remote Servers**."
+      - "Name it `blaze`, paste `https://dfy.blaze.ai/mcp`, choose **Streamable HTTP** and click **Add Server**."
+      - "Sign in to Blaze in the browser window that opens and approve."
+    config:
+      file: "cline_mcp_settings.json"
+      lang: json
+      body: |
+        {
+          "mcpServers": {
+            "blaze": { "type": "streamableHttp", "url": "https://dfy.blaze.ai/mcp" }
+          }
+        }
+    try_prompt: "Use Blaze to turn our README's feature list into a week of X posts, saved as drafts."
+
+  - slug: goose
+    name: Goose
+    vendor: Block
+    kind: open-source agent (desktop and CLI)
+    verified: false
+    steps:
+      - "In Goose Desktop open **Extensions > Add custom extension**; in the CLI run `goose configure` and choose **Add Extension > Remote Extension (Streamable HTTP)**."
+      - "Name it `blaze` and use `https://dfy.blaze.ai/mcp` as the endpoint."
+      - "Sign in to Blaze in the browser when Goose asks, and approve."
+    try_prompt: "Use Blaze to check our performance digest and draft two posts based on what worked."
+
+  - slug: grok
+    name: Grok
+    vendor: xAI
+    kind: chat app
+    verified: false
+    steps:
+      - "Go to **grok.com/connectors** and add a **custom connector**."
+      - "Name it `Blaze` and paste `https://dfy.blaze.ai/mcp`."
+      - "Sign in to Blaze in the window that opens and approve access."
+    try_prompt: "Use Blaze to write an X thread about our weekend event and schedule it for Friday at noon."
+
+platforms:
+  - slug: instagram
+    name: Instagram
+    what: "Posts with 1 to 10 images and Stories. Instagram connects through Facebook (a Business or Creator account linked to a Facebook Page)."
+    example: "Post this photo to Instagram tomorrow at 9am with a caption in our brand voice."
+  - slug: facebook
+    name: Facebook
+    what: "Page posts with up to 10 images."
+    example: "Share our holiday hours on our Facebook Page this afternoon."
+  - slug: linkedin
+    name: LinkedIn
+    what: "Posts from a personal profile or a Company Page, with images."
+    example: "Draft a LinkedIn post from our Company Page about the new hire, and show it to me before it goes out."
+  - slug: x
+    name: X (Twitter)
+    what: "Single posts and threads, up to 4 images per post."
+    example: "Turn this blog post into a 5-part X thread and schedule it for Tuesday at 10am."
+  - slug: threads
+    name: Threads
+    what: "Single posts and threads, up to 20 images per post."
+    example: "Post a short Threads update about today's special."
+  - slug: bluesky
+    name: Bluesky
+    what: "Single posts and threads, up to 4 images per post."
+    example: "Cross-post our latest X thread to Bluesky."
+  - slug: google-business-profile
+    name: Google Business Profile
+    what: "Updates and offers on the business's Google listing: one photo, up to 1,500 characters, with a Learn more or Call button."
+    example: "Add an offer to our Google listing for 20% off this weekend, with a Call button."
