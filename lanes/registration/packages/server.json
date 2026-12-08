@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.blaze.dfy/blaze",
+  "title": "Blaze AI",
+  "description": "Marketing for small businesses: write, schedule and publish social posts, and see what's working.",
+  "version": "1.0.1",
+  "websiteUrl": "https://www.blaze.ai/mcp",
+  "icons": [
+    { "src": "https://dfy.blaze.ai/mcp-icon.png", "mimeType": "image/png", "sizes": ["256x256"] }
+  ],
+  "remotes": [
+    { "type": "streamable-http", "url": "https://dfy.blaze.ai/mcp" }
+  ]
+}

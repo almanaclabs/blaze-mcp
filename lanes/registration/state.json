@@ -1,0 +1,41 @@
+{
+  "lane": "registration",
+  "last_run": "2026-12-08",
+  "run": 1,
+  "lane_folder_repo": "almanaclabs/blaze-mcp (fallback: adding almanaclabs/blaze-marketing to the session was refused)",
+  "current_mcp": {
+    "name": "Blaze AI",
+    "url": "https://dfy.blaze.ai/mcp",
+    "code": "almanaclabs/blaze (app/models/agents/tools)",
+    "registry": "ai.blaze.dfy/blaze 1.0.0"
+  },
+  "legacy_mcp": {
+    "name": "Blaze Autopilot",
+    "url": "https://app.blaze.ai/mcp",
+    "docs": "almanaclabs/blaze-mcp",
+    "registry": "ai.blaze.app/blaze 1.0.1"
+  },
+  "live_listings": {
+    "dfy_confirmed": ["official-registry", "glama", "claude-directory (apparent, unconfirmed endpoint)"],
+    "dfy_unconfirmed": ["gemini-cli-gallery"],
+    "legacy_only": ["mcp.so", "mcpmarket (probable)"]
+  },
+  "fork_branches": {
+    "adamnathan8/awesome-remote-mcp-servers:add-blaze-dfy": "punkpeye list, DFY entry; Adam's open PR #2960 uses add-blaze (legacy)",
+    "adamnathan8/awesome-remote-mcp-servers-1:add-blaze": "jaw9c list, DFY row; no upstream PR yet"
+  },
+  "blocked": [
+    "almanaclabs/blaze-marketing not attachable from this session (auto-mode refused add_repo)",
+    "almanaclabs/blaze-gemini-extension not attached (could not verify endpoint)",
+    "Claude/ChatGPT store submissions: Martin's review",
+    "dfy.blaze.ai/mcp-icon.png 404 (needed for registry 1.0.1 and stores)"
+  ],
+  "next": [
+    "Read approvals.md for ticked items; update registries.md statuses",
+    "If blaze-marketing attached: move site-drafts/pages + skill.md into the site as a draft PR",
+    "Watch punkpeye #2960 and jaw9c PR once opened",
+    "Draft DFY llms-install.md and server-card.json content for A14/A7",
+    "Weekly scan (Mondays): new registries, viral agents; add setup pages to agents.yaml",
+    "Candidate new agents for pages: Antigravity CLI (replaced Gemini CLI for free users), Zed, Le Chat, Perplexity, Warp, Kiro, OpenCode"
+  ]
+}
