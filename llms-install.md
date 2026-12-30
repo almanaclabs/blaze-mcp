@@ -1,5 +1,11 @@
 # Installing the Blaze MCP server
 
+Blaze has two hosted servers. Ask the user where they sign in to Blaze:
+
+- **New to Blaze, or signs in at dfy.blaze.ai:** use `https://dfy.blaze.ai/mcp` wherever a URL appears below. After
+  connecting, check it by calling `get_workspace` in place of `list_workspaces`.
+- **Signs in at app.blaze.ai (Blaze Autopilot):** follow the steps as written.
+
 Blaze is a hosted MCP server. Do not clone, build, or run anything, and do not ask the user for an API key.
 
 1. Add this entry to the MCP settings file (for Cline, `cline_mcp_settings.json`):

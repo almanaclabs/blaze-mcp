@@ -1,10 +1,37 @@
-# Blaze MCP server
+# Blaze MCP servers
 
-Plan, create, and schedule social media content from your AI assistant with [Blaze](https://www.blaze.ai/mcp):
+[Blaze](https://www.blaze.ai/mcp) writes your social media posts, makes the graphics in your brand's look and schedules
+them, from Claude, ChatGPT and other AI assistants. There are two hosted servers. Use the one that matches where you
+sign in.
+
+| | Blaze AI | Blaze Autopilot |
+|---|---|---|
+| For | New accounts, and anyone who signs in at `dfy.blaze.ai` | Accounts that sign in at `app.blaze.ai` |
+| URL | `https://dfy.blaze.ai/mcp` | `https://app.blaze.ai/mcp` |
+| Registry name | [`ai.blaze.dfy/blaze`](https://registry.modelcontextprotocol.io/v0/servers?search=ai.blaze.dfy/blaze) | [`ai.blaze.app/blaze`](https://registry.modelcontextprotocol.io/v0/servers?search=ai.blaze.app/blaze) |
+
+## Connect Blaze AI
+
+**New to Blaze? Start here.** There is nothing to install or run, and it works on the
+[Free plan](https://www.blaze.ai/pricing).
+
+- **Claude and ChatGPT:** add **Blaze AI** from the assistant's own directory, then sign in to Blaze.
+- **Claude Code:** `claude mcp add --transport http blaze https://dfy.blaze.ai/mcp`, then type `/mcp` and choose blaze to
+  sign in.
+- **Any other app that takes a remote MCP server:** paste `https://dfy.blaze.ai/mcp` (Streamable HTTP, OAuth sign-in).
+
+Steps for each assistant, and what you can ask for: https://www.blaze.ai/mcp
+
+## Blaze Autopilot
+
+Everything below, including the buttons, the plugin and the skills in this repository, connects to Blaze Autopilot at
+`https://app.blaze.ai/mcp`.
+
+Plan, create, and schedule social media content from your AI assistant with Blaze Autopilot:
 single-image posts, carousels, short videos, blog posts, and email newsletters, made with your workspace's brand
 kit and scheduled to Instagram, TikTok, YouTube Shorts, LinkedIn, Facebook, X, and Google Business Profile.
 
-Blaze is a hosted (remote) MCP server. There is nothing to install or run:
+Blaze Autopilot is a hosted (remote) MCP server. There is nothing to install or run:
 
 | | |
 |---|---|
@@ -16,7 +43,7 @@ Blaze is a hosted (remote) MCP server. There is nothing to install or run:
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=blaze&config=eyJ1cmwiOiJodHRwczovL2FwcC5ibGF6ZS5haS9tY3AifQ==)
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Blaze-0098FF?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=blaze&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.blaze.ai%2Fmcp%22%7D)
 
-## What it can do
+### What it can do
 
 - Read your brand kit (voice, colors, logos, fonts), content calendar, campaigns, and media library.
 - Generate single-image posts, carousels, and short vertical videos (Reels, TikToks, Shorts), or build a design from a
